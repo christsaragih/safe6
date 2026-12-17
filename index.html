@@ -1,60 +1,350 @@
 <!DOCTYPE html>
-  <html lang="id">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Situs Saya</title>
-    <style>
-      * {
-        margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f9fc">
+ <meta name="description" content="Interactive Enterprise SAFe 6.0 playbook and two-quarter simulation.">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<title>Enterprise SAFe 6.0 Playbook – From Strategy to Execution</title>
+<style>
+:root{--ink:#17243a;--muted:#5e6d82;--line:#dce4ef;--bg:#f6f8fb;--paper:#fff;--blue:#2457c5;--blue2:#eaf1ff;--teal:#087f8c;--teal2:#e8f7f7;--amber:#9a5b00;--amber2:#fff5df;--red:#a33c45;--red2:#fff0f1;--green:#26734d;--green2:#eaf7ef;--shadow:0 8px 28px rgba(25,45,75,.07);--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}button{font:inherit;cursor:pointer}.navbar-brand{white-space:normal}.navbar-toggler{padding:7px 10px}.nav-link:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #80a9ff;outline-offset:2px}img,svg{max-width:100%}.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.topin{max-width:1240px;margin:auto;padding:10px 22px;gap:16px}.brand{font-weight:800;letter-spacing:-.03em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.nav{display:flex;gap:4px;overflow:visible;white-space:normal}.nav a{font-size:13px;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:9px}.nav a:hover{background:var(--blue2);color:var(--blue)}
+main{max-width:1160px;margin:auto;padding:28px 22px 80px}.hero{background:linear-gradient(120deg,#13294b,#214f8e 60%,#087f8c);color:white;border-radius:24px;padding:44px 42px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff28;border-radius:50%;right:-90px;top:-160px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;opacity:.8}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.045em;max-width:760px;margin:14px 0}.hero p{max-width:760px;color:#e2edff;font-size:18px}.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.chip{border:1px solid #ffffff4a;border-radius:999px;padding:6px 11px;font-size:12px;color:#f3f7ff}
+.notice{background:#fff9e9;border:1px solid #f0dcae;color:#684b13;padding:14px 17px;border-radius:12px;margin:20px 0;font-size:14px}.section{margin-top:48px}.sectionhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}.sectionhead h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;margin:0}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);font-weight:800}.sub{color:var(--muted);max-width:780px;margin:7px 0 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}.card h3{font-size:18px;line-height:1.25;margin:0 0 9px;letter-spacing:-.02em}.card p{margin:6px 0;color:var(--muted)}.card ul{padding-left:19px;margin:8px 0;color:var(--muted)}.tag{display:inline-block;border-radius:999px;background:var(--blue2);color:var(--blue);padding:4px 9px;font-size:11px;font-weight:800;margin-bottom:9px}.tag.teal{background:var(--teal2);color:var(--teal)}.tag.amber{background:var(--amber2);color:var(--amber)}.tag.green{background:var(--green2);color:var(--green)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.callout{border-left:4px solid var(--blue);background:var(--blue2);padding:14px 17px;border-radius:0 12px 12px 0;color:#25436e}.callout strong{color:#183b78}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}th{background:#f0f4fa;color:#34465f;font-size:12px;text-transform:uppercase;letter-spacing:.06em}td{color:#43536a}tr:last-child td{border-bottom:0}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:white}.tablewrap table{min-width:620px}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{border:1px solid var(--line);background:white;border-radius:999px;padding:7px 13px;font-size:13px;color:var(--muted)}.pill.active{background:var(--blue);border-color:var(--blue);color:white}
+.timeline{position:relative;display:grid;gap:12px}.timeline:before{content:"";position:absolute;left:15px;top:12px;bottom:12px;width:2px;background:#cfdaea}.event{position:relative;margin-left:40px;background:white;border:1px solid var(--line);border-radius:14px;padding:15px 17px;box-shadow:0 3px 12px #1a35500a}.event:before{content:"";position:absolute;left:-32px;top:20px;width:12px;height:12px;background:var(--blue);border:4px solid var(--blue2);border-radius:50%}.event button{border:0;background:none;color:inherit;text-align:left;width:100%;padding:0}.eventtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.date{font-size:12px;color:var(--blue);font-weight:800;white-space:nowrap}.event h3{font-size:16px;margin:0 0 3px}.event .tease{font-size:13px;color:var(--muted)}.details{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;color:var(--muted);font-size:14px}.event.open .details{display:block}.details b{color:var(--ink)}.event .toggle{font-size:12px;color:var(--blue);font-weight:800}
+.metric{font-size:30px;letter-spacing:-.04em;font-weight:850}.metriclabel{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.checklist label{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #edf1f6;color:#45556b;font-size:14px}.checklist input{width:17px;height:17px;accent-color:var(--blue);margin-top:3px}.progress{height:8px;background:#e7edf5;border-radius:99px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--teal);width:0;transition:width .2s}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:9px;overflow-x:auto;padding-bottom:6px}.lane{background:#f1f4f8;border:1px solid var(--line);border-radius:12px;padding:10px;min-width:150px}.lane h4{font-size:12px;margin:0 0 8px;color:#42536b}.work{background:white;border:1px solid var(--line);border-radius:9px;padding:9px;margin:7px 0;font-size:12px;color:#4b5b70}.wip{font-size:10px;color:var(--muted);font-weight:700}
+.roam{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.roam>div{padding:13px;border-radius:12px;min-height:100px}.roam h4{margin:0 0 6px}.roam p{font-size:13px;margin:0}
+.rolegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.role{padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.role b{display:block;margin-bottom:4px}.role span{font-size:13px;color:var(--muted)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flow span{background:#edf3fb;border:1px solid #d9e4f2;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700}.flow i{font-style:normal;color:var(--blue);font-weight:900}
+.footer{margin-top:55px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px}
+button.action{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;color:var(--blue);font-weight:750;font-size:13px}button.action:hover{background:var(--blue2)}
+.small{font-size:12px;color:var(--muted)}.objective{padding:13px;border:1px solid var(--line);border-radius:12px;background:white}.objective h4{margin:0 0 4px}.objective p{font-size:13px;margin:0;color:var(--muted)}
+@media(max-width:991.98px){.topin{padding:9px 15px}.nav{width:100%;padding:8px 0 4px;gap:2px}.nav a{padding:9px 10px}.navbar-collapse{max-height:70vh;overflow-y:auto}.navbar-toggler{border-color:var(--line)}main{padding:22px 16px 64px}.hero{padding:34px 26px;border-radius:20px}.hero p{font-size:16px}.span4,.span6,.span8{grid-column:span 6}.span12{grid-column:span 12}.rolegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:575.98px){html{scroll-padding-top:72px}.section{margin-top:34px}.sectionhead{display:block}.grid{gap:10px}.span4,.span6,.span8,.span12{grid-column:span 12}.cols{grid-template-columns:1fr}.rolegrid{grid-template-columns:1fr}.roam{grid-template-columns:1fr}.eventtop{display:block}.date{display:block;margin-top:6px;white-space:normal}.card{padding:15px;border-radius:13px}.hero{padding:26px 19px}.hero h1{font-size:clamp(29px,9vw,36px)}.hero p{font-size:15px}.tablewrap{border-radius:10px}.tablewrap table{min-width:580px}th,td{padding:9px 10px}.pillrow{gap:6px}.pill{padding:8px 11px}.event{margin-left:34px;padding:13px}.event:before{left:-27px}.flow{align-items:stretch}.flow span{max-width:100%;overflow-wrap:anywhere}.kanban{grid-template-columns:repeat(8,minmax(145px,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+ <nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container-fluid topin">
+   <a class="navbar-brand brand" href="#top">SAFe FIELD GUIDE <small>Enterprise operating playbook · SAFe 6.0</small></a>
+   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#safeNavbar" aria-controls="safeNavbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+   </button>
+   <div class="collapse navbar-collapse" id="safeNavbar">
+    <nav class="navbar-nav ms-auto nav">
+     <a class="nav-link" href="#fundamentals">Fundamentals</a><a class="nav-link" href="#structure">ART & Roles</a><a class="nav-link" href="#team">Team Execution</a><a class="nav-link" href="#planning">PI Planning</a><a class="nav-link" href="#events">ART Events</a><a class="nav-link" href="#flow">Flow</a><a class="nav-link" href="#measure">Measures</a><a class="nav-link" href="#simulation">Simulation</a>
+    </nav>
+   </div>
+  </div>
+ </nav>
+</header>
+<main id="top" class="container-xxl">
+<section class="hero">
+<div class="eyebrow">Learning reference + operating handbook</div>
+<h1>Enterprise SAFe 6.0 Playbook</h1>
+<p>From Strategy to Execution — understand the system, run an Agile Release Train, and follow one enterprise through two consecutive Planning Intervals in 2027.</p>
+<div class="chips"><span class="chip">Source-grounded SAFe 6.0</span><span class="chip">Q1–Q2 2027 simulation</span><span class="chip">Mobile-first reference</span><span class="chip">Interactive timeline & checklists</span></div>
+</section>
+<div class="notice"><b>How to read this playbook:</b> SAFe concepts and terminology are drawn primarily from the supplied Leading SAFe 6.0.2 workbook. ALICE and GeekBooks are training simulations, not real enterprises. The two-quarter company, dates, metrics, decisions, and PI results below are an original illustrative scenario. They are not official SAFe requirements. Where the workbook does not prescribe an exact cadence or workflow, this playbook labels the guidance as a practical example.</div>
+
+<section id="fundamentals" class="section">
+<div class="sectionhead"><div><div class="kicker">01 · The operating system</div><h2>SAFe fundamentals</h2><p class="sub">SAFe connects strategy, development, and operations so an enterprise can deliver value continuously and adapt to change.</p></div></div>
+<div class="grid">
+<div class="card span6"><span class="tag">What is SAFe?</span><h3>Scaled Agile Framework</h3><p>SAFe is a knowledge base of proven, integrated principles, practices, and competencies for achieving business agility using Lean, Agile, and systems thinking. The Leading SAFe workbook describes it as an operating system for Business Agility.</p><p><b>Why it exists:</b> large organizations need more than team-level agility. They must align strategy, funding, product decisions, architecture, delivery, and operations while managing dependencies across teams.</p></div>
+<div class="card span6"><span class="tag teal">Business Agility</span><h3>Respond to opportunity and change</h3><p>Business Agility is the ability to compete and thrive in the digital age by quickly responding to market changes and emerging opportunities with innovative business solutions.</p><p>It requires business and technology to work together, not a technology department operating as a downstream order-taker.</p></div>
+<div class="card span4"><h3>Lean-Agile Mindset</h3><p>Combines Lean thinking and Agile values and principles. Leaders model the mindset, create the environment, and help people improve the system rather than optimize isolated functions.</p></div>
+<div class="card span4"><h3>SAFe Core Values</h3><ul><li>Alignment</li><li>Built-in Quality</li><li>Transparency</li><li>Program Execution</li></ul><p>These values guide behavior and decisions across the ART.</p></div>
+<div class="card span4"><h3>Value Streams</h3><p>A series of steps an organization uses to deliver a product or service to a customer. Development Value Streams build solutions; Operational Value Streams deliver goods or services to customers.</p></div>
+<div class="card span12"><h3>SAFe Lean-Agile principles — decision lenses</h3><div class="cols"><ul><li>Take an economic view</li><li>Apply systems thinking</li><li>Assume variability; preserve options</li><li>Build incrementally with fast, integrated learning cycles</li><li>Base milestones on objective evaluation of working systems</li><li>Visualize and limit WIP, reduce batch sizes, and manage queue lengths</li></ul><ul><li>Apply cadence and synchronize with cross-domain planning</li><li>Unlock the intrinsic motivation of knowledge workers</li><li>Decentralize decision-making</li><li>Organize around value</li></ul></div><p class="small">The principle labels are retained in the workbook's SAFe framing. Use them as practical decision tests, not as a checklist to mechanically complete.</p></div>
+<div class="card span12"><h3>Strategy-to-execution alignment</h3><div class="flow"><span>Enterprise strategy & Strategic Themes</span><i>→</i><span>Portfolio priorities & funding</span><i>→</i><span>Value Streams / ART mission</span><i>→</i><span>Features & PI Objectives</span><i>→</i><span>Team Stories & iterations</span><i>→</i><span>Working solution & outcomes</span></div><p>Alignment is maintained through visible priorities, PI Planning, ART events, system demonstrations, and Inspect & Adapt—not by cascading detailed task lists from executives.</p></div>
+</div>
+</section>
+
+<section id="structure" class="section">
+<div class="sectionhead"><div><div class="kicker">02 · Enterprise and ART</div><h2>Structure, roles, and decision flow</h2><p class="sub">The Agile Release Train (ART) is a long-lived team of Agile teams that plans, commits, and executes together around a common mission.</p></div></div>
+<div class="grid">
+<div class="card span8"><span class="tag">ART at a glance</span><h3>Organize around the flow of value</h3><p>The workbook describes an ART as a virtual organization of typically 5–12 teams (about 50–125+ individuals), synchronized on a common cadence called a Planning Interval (PI), and aligned to a common mission through a single ART Backlog.</p><div class="flow"><span>Business Owners</span><i>↔</i><span>Product Management</span><i>↔</i><span>RTE</span></div><div class="flow" style="margin-top:10px"><span>System Architect / UX</span><i>↔</i><span>Agile Teams</span><i>↔</i><span>System Team</span></div><p class="small">Conceptual relationship, not a reporting-line org chart. Teams collaborate directly and continuously.</p></div>
+<div class="card span4"><h3>Information flow</h3><ol><li>Strategy and business context set direction.</li><li>Product Management prioritizes Features.</li><li>Teams decompose Features into Stories and plan capacity.</li><li>Dependencies and risks are made visible.</li><li>Working increments and measures inform the next decisions.</li></ol></div>
+<div class="card span12"><h3>Role and responsibility guide</h3><div class="rolegrid">
+<div class="role"><b>Business Owners</b><span>Key stakeholders who guide business direction, participate in PI Planning, assign business value to PI Objectives, and evaluate outcomes.</span></div>
+<div class="role"><b>Product Management</b><span>Owns Feature priorities for the ART, contributes to product vision and roadmap, and works with stakeholders and Product Owners.</span></div>
+<div class="role"><b>Product Owner (PO)</b><span>Connects with customers, contributes to vision and roadmap, manages and prioritizes the team backlog, supports delivery, and applies feedback.</span></div>
+<div class="role"><b>System Architect / Engineering</b><span>Provides architectural guidance, interfaces, enablers, and technical direction; helps teams resolve cross-team technical dependencies.</span></div>
+<div class="role"><b>Release Train Engineer (RTE)</b><span>Servant leader and chief Scrum Master for the ART; facilitates ART events, coaches leaders and teams, and helps manage impediments and flow.</span></div>
+<div class="role"><b>Scrum Master / Team Coach</b><span>Facilitates team events, supports iteration execution, improves flow, builds high-performing teams, and contributes to ART performance.</span></div>
+<div class="role"><b>Agile Team</b><span>Cross-functional group, typically ten or fewer, with skills to define, build, test, and deliver value. Owns Story planning and high-level estimates.</span></div>
+<div class="role"><b>System Team</b><span>Supports the development environment, integration, testing, and demonstration of the integrated solution. Exact responsibilities vary by implementation.</span></div>
+<div class="role"><b>Business stakeholders</b><span>Bring customer, market, operational, legal, and domain perspectives; provide feedback and help validate value.</span></div>
+</div></div>
+<div class="card span12"><h3>Decision rights in practice</h3><div class="tablewrap"><table><thead><tr><th>Decision / activity</th><th>Primary authority or owner</th><th>Collaboration needed</th></tr></thead><tbody>
+<tr><td>ART Feature priority</td><td>Product Management</td><td>Business Owners, stakeholders, System Architect</td></tr>
+<tr><td>Team Story content and ordering</td><td>Product Owner</td><td>Team, customers, Product Management</td></tr>
+<tr><td>Story estimates and iteration plan</td><td>Agile Team</td><td>Product Owner, Scrum Master / Team Coach</td></tr>
+<tr><td>Architecture guidance and technical interfaces</td><td>System Architect / Engineering</td><td>Teams, Product Management, UX, System Team</td></tr>
+<tr><td>Facilitation of PI Planning and ART events</td><td>RTE</td><td>All ART roles</td></tr>
+<tr><td>Business Value assignment to PI Objectives</td><td>Business Owners</td><td>Teams and Product Management</td></tr>
+</tbody></table></div><p class="small">A practical decision-rights summary based on the workbook's role descriptions. It does not replace local governance or delegated authority.</p></div>
+</div>
+</section>
+
+<section id="team" class="section">
+<div class="sectionhead"><div><div class="kicker">03 · Team execution</div><h2>How an Agile Team delivers</h2><p class="sub">A team turns PI direction into a sequence of small, testable increments and continuously adapts its plan using feedback.</p></div></div>
+<div class="grid">
+<div class="card span6"><h3>Team Backlog</h3><p>Prioritized list of Stories and Enablers that the team can work on. The Product Owner manages and prioritizes it with the team and stakeholders.</p><b>Inputs</b><p>ART Features, PI Objectives, customer feedback, defects, technical work, NFRs, and dependencies.</p><b>Outputs</b><p>Ready-to-discuss Stories, acceptance criteria, ordering, and visible work.</p></div>
+<div class="card span6"><h3>Iteration Planning</h3><p>At the start of an iteration, the team plans the work it believes it can complete, considering capacity, priorities, and the iteration goal.</p><b>Participants:</b><p>Agile Team, Product Owner, Scrum Master / Team Coach; stakeholders as useful.</p><b>Outputs:</b><p>Iteration goal, selected Stories, and a shared plan.</p></div>
+<div class="card span4"><h3>Daily Stand-up / Team Sync</h3><p>Short daily coordination to inspect progress toward the iteration goal, surface blockers, and adapt the day's plan. It is not a status report to a manager.</p></div>
+<div class="card span4"><h3>Backlog Refinement</h3><p>Ongoing collaborative preparation: clarify intent, split work, discuss acceptance criteria, dependencies, and estimates. It reduces planning uncertainty.</p></div>
+<div class="card span4"><h3>Iteration Review</h3><p>Inspect the increment with stakeholders, gather feedback, and adapt the backlog. Demonstrate working outcomes rather than reporting percent complete.</p></div>
+<div class="card span6"><h3>Iteration Retrospective</h3><p>Inspect how the team worked, identify a small number of improvements, and agree actions with owners. Revisit those actions in later iterations.</p></div>
+<div class="card span6"><h3>Capacity and estimation</h3><p>Use actual availability, leave, support load, and known events to understand capacity. Estimate relative effort and uncertainty; do not convert story points into a universal productivity target.</p><p class="small">The simulation handout asks teams to calculate capacity for each iteration and estimate Stories. Any numeric capacity rule is local to a simulation and is not a universal SAFe rule.</p></div>
+<div class="card span6"><h3>Definition of Done (DoD)</h3><p>A shared quality agreement describing what must be true for work to be considered complete. Example: code reviewed, automated tests passed, integrated, security checks met, acceptance criteria verified, and documentation updated where needed.</p><p class="small">The exact DoD is agreed in the organization; the example above is practical guidance, not a verbatim universal SAFe checklist.</p></div>
+<div class="card span6"><h3>Built-in Quality</h3><p>Quality is designed into the work, not inspected in at the end. The workbook positions Built-in Quality as a core value and team/technical competency. Examples include test automation, continuous integration, code review, architecture runway, and fast feedback.</p></div>
+</div>
+</section>
+
+<section id="planning" class="section">
+<div class="sectionhead"><div><div class="kicker">04 · Align the train</div><h2>PI Planning: from context to commitment</h2><p class="sub">Planning Interval (PI) Planning is the cadence-based event that aligns all ART teams to a shared mission and vision.</p></div></div>
+<div class="grid">
+<div class="card span4"><div class="metric">2 days</div><div class="metriclabel">PI Planning event</div><p>Typically held every 8–12 weeks; 10 weeks is typical in the workbook.</p></div>
+<div class="card span4"><div class="metric">8–12</div><div class="metriclabel">Weeks per PI</div><p>Cadence range in the supplied workbook, not a mandatory quarterly calendar.</p></div>
+<div class="card span4"><div class="metric">1</div><div class="metriclabel">Shared ART mission</div><p>Teams plan together, expose dependencies, and align on objectives.</p></div>
+<div class="card span12"><h3>Before the event: readiness and preparation</h3><div class="cols"><div><b>Inputs to prepare</b><ul><li>Business context and strategic priorities</li><li>Product / Solution Vision and prioritized Features</li><li>ART Backlog, feature descriptions, and acceptance intent</li><li>Architecture vision, NFRs, UX guidance, and development practices</li><li>Team availability, capacity assumptions, and known milestones</li><li>Known dependencies, risks, and planning constraints</li></ul></div><div><b>Preparation outputs</b><ul><li>Participants and roles confirmed</li><li>Features sufficiently understood for planning</li><li>Teams and Product Owners have initial Story context</li><li>Architecture and integration questions visible</li><li>Logistics, tools, board, and remote collaboration ready</li><li>Uncertainties identified rather than hidden</li></ul></div></div><p class="small">The workbook's PI Planning process includes Vision and Top Features as inputs, and Team / ART PI Objectives plus an ART Planning Board as outputs.</p></div>
+<div class="card span6"><span class="tag">Day 1</span><h3>Understand, plan, expose</h3><div class="tablewrap"><table><tbody>
+<tr><th>08:00–09:00</th><td><b>Business context</b><br>State of the business, priorities, and why the work matters.</td></tr>
+<tr><th>09:00–10:30</th><td><b>Product / Solution Vision</b><br>Vision and prioritized Features from Product Management.</td></tr>
+<tr><th>10:30–11:30</th><td><b>Architecture vision and development practices</b><br>Architecture, common frameworks, UX, tools, and engineering practices.</td></tr>
+<tr><th>11:30–13:00</th><td><b>Planning context and lunch</b><br>RTE explains process and working agreements.</td></tr>
+<tr><th>13:00–16:00</th><td><b>Team breakouts</b><br>Teams plan work, estimate, map dependencies, draft objectives, and identify risks.</td></tr>
+<tr><th>16:00–17:00</th><td><b>Draft plan review</b><br>Teams present capacity/load, draft objectives, risks, and impediments.</td></tr>
+<tr><th>17:00–18:00</th><td><b>Management review and problem-solving</b><br>Adjust scope and resolve planning challenges.</td></tr>
+</tbody></table></div></div>
+<div class="card span6"><span class="tag teal">Day 2</span><h3>Adjust, commit, align</h3><div class="tablewrap"><table><tbody>
+<tr><th>08:00–09:00</th><td><b>Planning adjustments</b><br>Teams respond to management decisions from Day 1.</td></tr>
+<tr><th>09:00–11:00</th><td><b>Team breakouts</b><br>Finalize plans, objectives, dependencies, and risks. Business Owners assign Business Value.</td></tr>
+<tr><th>11:00–13:00</th><td><b>Final plan review and lunch</b><br>Teams present final plans and risks; Business Owners review acceptance.</td></tr>
+<tr><th>13:00–14:00</th><td><b>ART PI Risks</b><br>Discuss remaining ART-level risks and ROAM them.</td></tr>
+<tr><th>14:00–14:15</th><td><b>PI confidence vote</b><br>Teams and ART vote on confidence in meeting objectives.</td></tr>
+<tr><th>14:15 onward</th><td><b>Plan rework if necessary</b><br>Adjust until commitment is credible; finish with planning retrospective and next steps.</td></tr>
+</tbody></table></div></div>
+<div class="card span12"><h3>PI Planning steps — follow the sequence</h3><div class="timeline">
+<div class="event open"><button><div class="eventtop"><div><h3>1. Share business context and vision</h3><div class="tease">Set the “why” and desired outcomes.</div></div><span class="toggle">Details −</span></div></button><div class="details"><b>Owner:</b> Business Owners and Product Management. <b>Inputs:</b> strategy, market/customer evidence, product vision. <b>Output:</b> shared understanding of priorities and intended value.</div></div>
+<div class="event"><button><div class="eventtop"><div><h3>2. Present architecture vision and development practices</h3><div class="tease">Clarify constraints, interfaces, NFRs, and enablers.</div></div><span class="toggle">Expand +</span></div></button><div class="details"><b>Owner:</b> System Architect, UX, engineering leaders. <b>Output:</b> technical direction and visible architecture dependencies.</div></div>
+<div class="event"><button><div class="eventtop"><div><h3>3. Team breakouts and draft plans</h3><div class="tease">Match demand to capacity; plan Stories and iterations.</div></div><span class="toggle">Expand +</span></div></button><div class="details"><b>Owner:</b> Agile Teams, supported by Product Owners and Scrum Masters / Team Coaches. <b>Output:</b> iteration plans, draft PI Objectives, risks, and dependencies.</div></div>
+<div class="event"><button><div class="eventtop"><div><h3>4. Draft plan review and management problem-solving</h3><div class="tease">Expose cross-team conflicts and make trade-offs.</div></div><span class="toggle">Expand +</span></div></button><div class="details"><b>Owner:</b> RTE facilitates; teams present; leaders resolve issues. <b>Output:</b> agreed scope adjustments, decisions, and follow-up owners.</div></div>
+<div class="event"><button><div class="eventtop"><div><h3>5. Final plan review and Business Value</h3><div class="tease">Peer-review plans and assign value to objectives.</div></div><span class="toggle">Expand +</span></div></button><div class="details"><b>Owner:</b> Teams present; Business Owners assign Business Value. <b>Output:</b> final PI Objectives and planning board.</div></div>
+<div class="event"><button><div class="eventtop"><div><h3>6. ROAM risks and confidence vote</h3><div class="tease">Make risk treatment visible and test confidence.</div></div><span class="toggle">Expand +</span></div></button><div class="details"><b>Owner:</b> RTE facilitates risk discussion; teams and ART vote. <b>Output:</b> ROAMed ART PI Risks and a confidence signal. A low vote should trigger discussion and possible plan rework, not pressure to vote “yes.”</div></div>
+</div></div>
+<div class="card span6"><h3>PI Objectives</h3><p>Business summaries of what each team intends to deliver in the upcoming PI. They often relate directly to Features, but can also describe a set of Features, a milestone, an Enabler, or major refactoring.</p><div class="objective"><h4>Example — committed</h4><p>Enable customers to create and validate a recurring backup policy for their Microsoft 365 tenant, with an auditable confirmation path.</p></div><div class="objective" style="margin-top:8px"><h4>Example — uncommitted</h4><p>Demonstrate automated recovery recommendations for complex multi-tenant edge cases, subject to data-quality and integration findings.</p></div><p class="small">Uncommitted objectives are planned and count in load, but are not part of the team's commitment. They help protect predictability when uncertainty is high.</p></div>
+<div class="card span6"><h3>Business Value and confidence</h3><p>Business Owners assign Business Value to PI Objectives to express relative importance. Teams use this input to align trade-offs and understand expected outcomes.</p><p>Confidence vote uses a 1–5 scale: 1 No confidence · 2 Little · 3 Good · 4 High · 5 Very high. The workbook describes a commitment to do everything possible to meet objectives and to escalate promptly if an objective becomes unachievable.</p></div>
+<div class="card span12"><h3>Example ROAM board</h3><div class="roam">
+<div style="background:var(--green2)"><h4>R — Resolved</h4><p>Sandbox credentials provisioned and verified before iteration start.</p></div>
+<div style="background:var(--blue2)"><h4>O — Owned</h4><p>Data migration contract needs confirmation. Owner: Platform Architect. Due: Iteration 1.</p></div>
+<div style="background:var(--amber2)"><h4>A — Accepted</h4><p>External vendor API may throttle during peak load; impact understood and accepted by the ART.</p></div>
+<div style="background:var(--red2)"><h4>M — Mitigated</h4><p>Integration test instability reduced through a parallel test environment and daily triage.</p></div>
+</div><p class="small">Illustrative risks. ROAM means Resolved, Owned, Accepted, and Mitigated. The category records the agreed treatment; it does not make risk disappear.</p></div>
+<div class="card span12"><h3>PI Planning readiness checklist</h3><p class="small">Tick items as you prepare. Progress is stored only in this open page session.</p><div class="progress"><div id="checkprogress"></div></div><div id="checkcount" class="small">0 of 12 ready</div><div class="checklist" id="checklist">
+<label><input type="checkbox"> Business context and strategic priorities are ready.</label>
+<label><input type="checkbox"> Product / Solution Vision is clear and current.</label>
+<label><input type="checkbox"> Top Features are prioritized and understood.</label>
+<label><input type="checkbox"> Product Owners have initial Story context.</label>
+<label><input type="checkbox"> Architecture vision, NFRs, and interfaces are prepared.</label>
+<label><input type="checkbox"> Development practices and tooling are explained.</label>
+<label><input type="checkbox"> Team availability and capacity assumptions are visible.</label>
+<label><input type="checkbox"> Milestones, constraints, and known events are visible.</label>
+<label><input type="checkbox"> Cross-team dependencies and risks are pre-identified.</label>
+<label><input type="checkbox"> Business Owners and key stakeholders are confirmed.</label>
+<label><input type="checkbox"> Planning board, collaboration tools, and logistics are ready.</label>
+<label><input type="checkbox"> Teams understand objectives, ROAM, and confidence voting.</label>
+</div></div>
+</div>
+</section>
+
+<section id="events" class="section">
+<div class="sectionhead"><div><div class="kicker">05 · Continuous alignment</div><h2>ART events and continuous alignment</h2><p class="sub">ART events create a closed-loop system for coordinating progress, surfacing impediments, and integrating work.</p></div></div>
+<div class="tablewrap"><table><thead><tr><th>Event</th><th>Purpose</th><th>Participants / facilitator</th><th>Frequency</th><th>Outputs</th></tr></thead><tbody>
+<tr><td><b>ART Sync</b></td><td>Visibility into progress, scope, and priority adjustments.</td><td>Facilitated by RTE or Product Management; PM, POs, stakeholders, SMEs as needed.</td><td>Weekly or more often; 30–60 min in workbook.</td><td>Decisions, priority changes, escalations, follow-up actions.</td></tr>
+<tr><td><b>Coach Sync</b></td><td>Visibility into risks, dependencies, progress, and impediments.</td><td>Facilitated by RTE; Scrum Masters / Team Coaches, selected team members, SMEs.</td><td>Weekly or more often; 30–60 min in workbook.</td><td>Cross-team impediment actions, dependency coordination, meet-after topics.</td></tr>
+<tr><td><b>PO Sync</b></td><td>Align Product Owners and Product Management on scope, priorities, and dependencies.</td><td>Typically POs and Product Management; RTE may facilitate.</td><td>Commonly weekly in practice; confirm local cadence.</td><td>Backlog alignment, feature/story clarification, priority and dependency decisions.</td></tr>
+<tr><td><b>System Demo</b></td><td>Demonstrate the integrated solution increment.</td><td>Often led by Product Management, POs, and System Team; attended by Business Owners, ART stakeholders, RTE, coaches, and teams.</td><td>Every iteration / typically every two weeks.</td><td>Integrated feedback, evidence of progress, updated priorities.</td></tr>
+<tr><td><b>Inspect & Adapt</b></td><td>Inspect the solution and process, then identify systemic improvements.</td><td>Teams and stakeholders; facilitated by ART leadership/RTE.</td><td>At the end of each PI.</td><td>PI outcomes, quantitative/qualitative insights, problem-solving actions.</td></tr>
+<tr><td><b>IP Iteration</b></td><td>Innovation, planning, learning, and a buffer for cadence-based delivery.</td><td>All teams and ART roles.</td><td>One iteration at the end of the PI in the illustrative train design.</td><td>Innovation, final verification/documentation where needed, PI readiness, planning, I&A.</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card span6"><h3>System Demo — integrated, not isolated</h3><p>Demonstrate the full system increment from a staging environment resembling production. Features should be functionally complete or toggled so they do not disrupt demonstrable functionality, and new Features should work with each other and existing functionality.</p></div>
+<div class="card span6"><h3>Inspect & Adapt — three parts</h3><ol><li>PI System Demo</li><li>Quantitative and Qualitative Measurement</li><li>Problem-Solving Workshop</li></ol><p>The workbook gives a three-to-four-hour timebox per PI. Use evidence to identify a small number of systemic problems and improvement actions.</p></div>
+<div class="card span12"><h3>IP Iteration: protect the cadence</h3><p>The Innovation and Planning (IP) Iteration provides an opportunity for innovation, continuing education, hackathons, infrastructure improvements, and PI planning. It also provides an estimating guard band for cadence-based delivery. The exact calendar can vary; do not treat the example below as a universal schedule.</p><div class="flow"><span>Buffer / final verification</span><i>→</i><span>Innovation & learning</span><i>→</i><span>PI readiness</span><i>→</i><span>Inspect & Adapt / PI Planning</span></div></div>
+</div>
+</section>
+
+<section id="flow" class="section">
+<div class="sectionhead"><div><div class="kicker">06 · Visualize work</div><h2>Kanban and flow</h2><p class="sub">Kanban makes work visible, limits work in process (WIP), and helps teams and leaders improve flow.</p></div></div>
+<div class="grid">
+<div class="card span12"><h3>Portfolio Kanban</h3><p>Visualizes the flow of Epics through portfolio-level analysis, prioritization, implementation, and evaluation. It helps Lean Portfolio Management balance demand against capacity and strategy. Exact state names and policies are configured by the organization.</p><div class="flow"><span>Funnel</span><i>→</i><span>Review / Analysis</span><i>→</i><span>Portfolio Backlog</span><i>→</i><span>Implementing</span><i>→</i><span>Done / Evaluate</span></div></div>
+<div class="card span12"><h3>ART Kanban — workbook example</h3><p>The workbook illustrates ART Feature flow with explicit states and WIP limits. Treat the numbers shown in the workbook diagram as an example, not universal limits.</p><div class="kanban">
+<div class="lane"><h4>Funnel</h4><div class="work">New Feature idea</div><div class="wip">WIP limited · assess benefit hypothesis</div></div>
+<div class="lane"><h4>Analyzing</h4><div class="work">Feature analysis</div><div class="wip">WIP limited · WSJF prioritization</div></div>
+<div class="lane"><h4>Ready</h4><div class="work">Feature decomposed into Stories</div><div class="wip">WIP limited · approved for implementation</div></div>
+<div class="lane"><h4>Implementing</h4><div class="work">Build, integrate, validate</div><div class="wip">WIP limited · teams deliver solution</div></div>
+<div class="lane"><h4>Validating on Staging</h4><div class="work">Integrated Feature test</div><div class="wip">WIP limited · demo and approval</div></div>
+<div class="lane"><h4>Deploying to Production</h4><div class="work">Deployment validation</div><div class="wip">WIP limited · deployment checks</div></div>
+<div class="lane"><h4>Releasing</h4><div class="work">Feature enabled for customers</div><div class="wip">Incremental or all at once</div></div>
+<div class="lane"><h4>Done</h4><div class="work">Benefit hypothesis evaluated</div><div class="wip">Learn and feed next decisions</div></div>
+</div></div>
+<div class="card span12"><h3>Team Kanban</h3><p>Teams visualize Stories and other work from request through completion. The workbook's Team Kanban overview includes a Team Backlog, planning, delivery, and retrospective, with explicit policies and WIP visibility.</p><div class="flow"><span>Funnel / Backlog</span><i>→</i><span>Ready</span><i>→</i><span>In Progress</span><i>→</i><span>Integrating & Testing</span><i>→</i><span>Validating</span><i>→</i><span>Done</span></div></div>
+<div class="card span6"><h3>WIP limits — example policy</h3><ul><li>Set a limit for active Stories based on team size and flow data.</li><li>When a column reaches its limit, swarm to finish work before starting more.</li><li>Make blocked work visible and assign an unblock action.</li><li>Review aging work and queue time, not just the number of completed items.</li></ul><p class="small">Illustrative team policy; SAFe does not prescribe one universal WIP number.</p></div>
+<div class="card span6"><h3>How work moves</h3><p>Product Management moves prioritized Features toward readiness. Teams split Features into Stories, build and integrate them, and demonstrate working increments. System-level feedback and benefit evaluation inform future priorities.</p></div>
+</div>
+</section>
+
+<section id="measure" class="section">
+<div class="sectionhead"><div><div class="kicker">07 · Evidence and improvement</div><h2>Measurement, predictability, and outcomes</h2><p class="sub">Use measures to support learning and decisions—not to rank individuals or create incentives to game delivery.</p></div></div>
+<div class="grid">
+<div class="card span6"><h3>PI Objectives and Business Value</h3><p>Teams and Business Owners review the Business Value achieved for each PI Objective. The workbook compares planned and actual Business Value and rolls team results up to the ART Predictability Measure.</p><p><b>Useful question:</b> Did the delivered outcome create the intended business value?</p></div>
+<div class="card span6"><h3>ART Predictability Measure</h3><p>Compares actual Business Value achieved with planned Business Value across the ART. The workbook presents a target effective process control range; consistent predictability helps the business plan with confidence.</p><p class="small">Do not confuse predictability with raw Story completion or velocity. Interpret variation and context.</p></div>
+<div class="card span4"><h3>Flow metrics</h3><ul><li>Flow Distribution</li><li>Flow Velocity</li><li>Flow Time</li><li>Flow Load</li><li>Flow Efficiency</li></ul><p>Use these to understand how work moves and where delays accumulate.</p></div>
+<div class="card span4"><h3>Quality measures</h3><ul><li>Escaped defects</li><li>Automated test health</li><li>Build / deployment reliability</li><li>Security and compliance findings</li><li>Rework and failure demand</li></ul><p>Choose measures relevant to the product and risk profile.</p></div>
+<div class="card span4"><h3>Business outcomes</h3><ul><li>Adoption and active usage</li><li>Customer task success</li><li>Time to restore / serve</li><li>Retention and satisfaction</li><li>Revenue or cost outcomes</li></ul><p>Connect delivery to customer and enterprise impact.</p></div>
+<div class="card span12"><h3>Inspect & Adapt problem-solving loop</h3><div class="flow"><span>Demonstrate PI solution</span><i>→</i><span>Review measures</span><i>→</i><span>Identify systemic problem</span><i>→</i><span>Root-cause analysis</span><i>→</i><span>Improvement backlog</span><i>→</i><span>Verify next PI</span></div><p>Improvement actions should have an owner, a target date or iteration, and an observable success measure. Carry unresolved actions into the next planning cycle explicitly.</p></div>
+</div>
+</section>
+
+<section id="simulation" class="section">
+<div class="sectionhead"><div><div class="kicker">08 · Enterprise simulation</div><h2>Two-quarter simulation: Q1–Q2 2027</h2><p class="sub">Follow one fictional enterprise from strategy and preparation through PI 1, Inspect & Adapt, PI 2, and a cross-quarter business review.</p></div></div>
+<div class="notice"><b>Simulation boundary:</b> The company, ART, roles, business priorities, dates, objectives, metrics, dependencies, and outcomes are illustrative. They are not copied from ALICE or GeekBooks and are not official SAFe rules. The supplied ALICE and GeekBooks material is used only as training-scenario reference: ALICE illustrates autonomous logistics delivery; GeekBooks illustrates an online bookstore and community experience with an investor demo pressure. This simulation creates a different enterprise to demonstrate end-to-end operation.</div>
+<div class="grid">
+<div class="card span8"><span class="tag">Fictional enterprise</span><h3>Northstar Cloud Services — Atlas Backup Platform</h3><p>Northstar provides cloud data protection to mid-market and enterprise customers. Its Atlas platform protects Microsoft 365 and cloud collaboration workloads through backup, search, restore, compliance, and MSP administration capabilities.</p><p><b>Business challenge:</b> customer onboarding is slow, restore workflows are inconsistent, and enterprise buyers want stronger audit evidence and clearer service reliability.</p><p><b>Product vision:</b> make cloud data protection trustworthy and easy to operate at scale—so customers can confidently find, restore, and prove the protection of critical data.</p></div>
+<div class="card span4"><h3>Strategic priorities</h3><ol><li>Reduce time-to-value for new tenants.</li><li>Improve restore confidence and reliability.</li><li>Strengthen auditability and compliance evidence.</li><li>Scale MSP operations without linear support growth.</li></ol></div>
+<div class="card span12"><h3>ART structure</h3><div class="tablewrap"><table><thead><tr><th>Team</th><th>Primary focus</th><th>Key interfaces</th></tr></thead><tbody>
+<tr><td>Onboarding</td><td>Tenant setup, policy configuration</td><td>Identity, billing, admin portal</td></tr>
+<tr><td>Protection</td><td>Backup orchestration and coverage</td><td>Workload APIs, storage, scheduler</td></tr>
+<tr><td>Restore Experience</td><td>Search, restore workflows, recovery validation</td><td>Protection, indexing, customer portal</td></tr>
+<tr><td>Compliance & Audit</td><td>Audit events, evidence, retention controls</td><td>Identity, data platform, reporting</td></tr>
+<tr><td>Platform & Reliability</td><td>Shared services, observability, CI/CD, environments</td><td>All teams and System Team</td></tr>
+</tbody></table></div><p><b>ART roles:</b> one RTE, one Product Management function, one System Architect, five Product Owners, five Scrum Masters / Team Coaches, Business Owners from Product, Sales, Customer Success, and Operations, plus a System Team function.</p></div>
+</div>
+<div class="pillrow" aria-label="Quarter selector"><button class="pill active" data-quarter="q1">Q1 2027 · PI 1</button><button class="pill" data-quarter="q2">Q2 2027 · PI 2</button><button class="pill" data-quarter="all">Full six-month view</button></div>
+<div id="quarter-summary" class="grid">
+<div class="card span4"><div class="metric">Q1</div><div class="metriclabel">Foundation & reliability</div><p>Prove a faster onboarding path and establish restore confidence.</p></div>
+<div class="card span4"><div class="metric">PI 1</div><div class="metriclabel">13 Jan – 19 Mar</div><p>Illustrative 9–10 week delivery window.</p></div>
+<div class="card span4"><div class="metric">PI 1 outcome</div><div class="metriclabel">Evidence for Q2</div><p>Use real usage, reliability, and integration data to reprioritize.</p></div>
+</div>
+<div style="margin-top:22px"><h3 id="timeline-title">Q1 timeline · preparation to Inspect & Adapt</h3><div id="timeline" class="timeline"></div></div>
+
+<div class="grid" style="margin-top:22px">
+<div class="card span6"><h3>Example dependency map</h3><p class="small">Illustrative dependencies for the Atlas ART. Arrows show coordination needs, not a reporting hierarchy.</p><div class="flow"><span>Onboarding</span><i>→</i><span>Identity / Platform</span></div><div class="flow" style="margin-top:8px"><span>Protection</span><i>→</i><span>Storage / Scheduler</span></div><div class="flow" style="margin-top:8px"><span>Restore Experience</span><i>→</i><span>Protection + Indexing</span></div><div class="flow" style="margin-top:8px"><span>Compliance & Audit</span><i>→</i><span>Identity + Event Stream</span></div><div class="flow" style="margin-top:8px"><span>Platform & Reliability</span><i>→</i><span>All teams</span></div><p class="small">At PI Planning, teams identify owners, needed-by dates, and mitigation options for each dependency.</p></div>
+<div class="card span6"><h3>Quarterly governance rhythm</h3><ul><li><b>Weekly:</b> ART Sync, Coach Sync, and PO Sync (local operating cadence).</li><li><b>Every iteration:</b> team events, integrated System Demo, quality and flow review.</li><li><b>At PI end:</b> PI System Demo, Business Value review, Inspect & Adapt.</li><li><b>Quarterly:</b> Business Owners assess outcomes and adjust strategic priorities.</li></ul><p class="small">These are simulation operating choices; the workbook explicitly describes ART Sync and Coach Sync as weekly or more frequently and System Demo every two weeks.</p></div>
+</div>
+
+<div class="grid" style="margin-top:14px">
+<div class="card span12"><h3>Example PI Objectives and Business Value</h3><div class="tablewrap"><table><thead><tr><th>PI</th><th>Team</th><th>Objective summary</th><th>Type</th><th>Planned BV</th><th>Actual BV</th></tr></thead><tbody>
+<tr><td>PI 1</td><td>Onboarding</td><td>Enable guided tenant setup with validated protection policy and visible readiness status.</td><td>Committed</td><td>8</td><td>8</td></tr>
+<tr><td>PI 1</td><td>Protection</td><td>Improve backup job recovery handling and expose actionable failure reasons.</td><td>Committed</td><td>10</td><td>8</td></tr>
+<tr><td>PI 1</td><td>Restore Experience</td><td>Deliver a searchable restore flow for priority workloads with validation feedback.</td><td>Committed</td><td>9</td><td>7</td></tr>
+<tr><td>PI 1</td><td>Compliance & Audit</td><td>Provide traceable audit events for tenant policy and restore actions.</td><td>Committed</td><td>8</td><td>8</td></tr>
+<tr><td>PI 1</td><td>Platform & Reliability</td><td>Improve environment stability and establish shared integration test signals.</td><td>Committed</td><td>9</td><td>9</td></tr>
+<tr><td>PI 2</td><td>Onboarding</td><td>Reduce manual onboarding effort through reusable templates and exception handling.</td><td>Committed</td><td>9</td><td>8</td></tr>
+<tr><td>PI 2</td><td>Protection</td><td>Improve workload coverage visibility and recovery-point transparency.</td><td>Committed</td><td>10</td><td>9</td></tr>
+<tr><td>PI 2</td><td>Restore Experience</td><td>Enable guided bulk restore with validation and clear progress feedback.</td><td>Committed</td><td>10</td><td>8</td></tr>
+<tr><td>PI 2</td><td>Compliance & Audit</td><td>Deliver exportable compliance evidence for selected customer workflows.</td><td>Committed</td><td>9</td><td>9</td></tr>
+<tr><td>PI 2</td><td>Platform & Reliability</td><td>Reduce integration feedback time and improve deployment observability.</td><td>Committed</td><td>8</td><td>7</td></tr>
+</tbody></table></div><p class="small">Business Value values and actual results are invented for this learning scenario. The workbook explains planned versus actual Business Value; it does not prescribe these values.</p></div>
+</div>
+</section>
+
+<section id="crossquarter" class="section">
+<div class="sectionhead"><div><div class="kicker">09 · Learning across PIs</div><h2>Q1 → Q2: keep the learning connected</h2><p class="sub">A second PI should not simply repeat the first. It should reflect evidence, unresolved dependencies, and improvements discovered in Inspect & Adapt.</p></div></div>
+<div class="grid">
+<div class="card span4"><span class="tag">Q1 finding</span><h3>Restore integration is the constraint</h3><p>Restore Experience's planned value was not fully achieved because indexing and protection APIs produced inconsistent test data.</p></div>
+<div class="card span4"><span class="tag teal">I&A action</span><h3>Make integration health visible</h3><p>Platform & Reliability owns a shared integration dashboard, test-data contract, and daily defect triage during the next PI's first two iterations.</p></div>
+<div class="card span4"><span class="tag green">Q2 response</span><h3>Replan with explicit dependency gates</h3><p>Restore and Protection sequence API contract validation before expanding bulk restore scope. The team keeps uncertain edge cases uncommitted.</p></div>
+<div class="card span12"><h3>Illustrative cross-quarter decisions and trade-offs</h3><div class="tablewrap"><table><thead><tr><th>Signal from Q1</th><th>Decision for Q2</th><th>Trade-off / guardrail</th></tr></thead><tbody>
+<tr><td>Manual onboarding steps remain high for complex tenants.</td><td>Prioritize reusable templates and exception handling.</td><td>Defer a lower-value admin UI enhancement to protect onboarding flow.</td></tr>
+<tr><td>Restore search quality depends on indexing readiness.</td><td>Sequence contract and test-data work before bulk restore expansion.</td><td>Keep advanced edge-case automation uncommitted until a spike reduces uncertainty.</td></tr>
+<tr><td>Audit events are available but export workflow is incomplete.</td><td>Prioritize evidence export for selected high-value customer workflows.</td><td>Limit initial export scope rather than promise broad customization.</td></tr>
+<tr><td>Integration test failures are detected late.</td><td>Implement shared dashboard, faster CI feedback, and ownership for flaky tests.</td><td>Reserve explicit capacity for quality and infrastructure work.</td></tr>
+<tr><td>Business Owners learn that enterprise prospects value evidence exports more than a broad analytics dashboard.</td><td>Adjust Feature priorities before PI 2 planning.</td><td>Document the rationale and communicate the change to all teams.</td></tr>
+</tbody></table></div></div>
+<div class="card span12"><h3>Leadership's two-quarter review</h3><p>Leadership should look beyond whether teams completed planned Stories. Evaluate whether Atlas improved customer time-to-value, restore confidence, audit readiness, and operating scalability. Compare planned and actual Business Value, review flow and quality trends, inspect customer evidence, and decide whether to continue, change, or stop investments.</p><p><b>Good governance question:</b> “What did customers and the business gain, what evidence supports that conclusion, and what should we change next?”</p></div>
+</div>
+</section>
+
+<section id="sources" class="section">
+<div class="sectionhead"><div><div class="kicker">10 · Source and scope notes</div><h2>Source references and accuracy boundaries</h2><p class="sub">The supplied training materials are the primary source for SAFe terminology and simulation references.</p></div></div>
+<div class="card">
+<h3>Primary supplied materials used</h3>
+<ol>
+<li><b>Leading SAFe Workbook 6.0.2</b> — Business Agility, Lean-Agile mindset, Core Values, SAFe principles, Agile Teams, ART, Built-in Quality, PI Planning, PI Objectives, ROAM, ART events, IP Iteration, System Demo, Inspect & Adapt, predictability, and portfolio concepts.</li>
+<li><b>ALICE PI Planning Simulation Handout 6.0</b> and <b>ALICE PI Planning Briefings 6.0</b> — autonomous logistics and cargo delivery scenario.</li>
+<li><b>ALICE PI Planning Customizable Briefings Slides 6.0</b> — ALICE business context, solution vision, vehicle platform components, prioritized Features, architecture/UX, and development-practice prompts.</li>
+<li><b>GeekBooks PI Planning Simulation Handout 6.0</b> and <b>GeekBooks PI Planning Briefings 6.0</b> — online bookstore and technology-community scenario.</li>
+<li><b>GeekBooks PI Planning Customizable Slides 6.0</b> — investor demo context, bookstore vision, ten prioritized Features, architecture/UX guidance, and development-practice prompts.</li>
+</ol>
+<h3>Important distinctions</h3>
+<ul>
+<li>The workbook states PI Planning is a two-day event every 8–12 weeks, with 10 weeks typical. The simulation uses two approximately 9–10 week delivery windows.</li>
+<li>ART Sync and Coach Sync are described in the workbook as weekly or more frequently, 30–60 minutes. The workbook also describes System Demo as a full system increment demo every two weeks.</li>
+<li>PO Sync frequency, local team event details, exact Kanban state policies, WIP limits, metrics targets, and DoD examples can vary by organization. Where included, they are presented as practical operating examples, not universal mandates.</li>
+<li>The calendar supplied for Q1–Q2 2027 is used as the baseline. PI execution spans 13 Jan–19 Mar and 7 Apr–11 Jun respectively. These windows are roughly 9–10 weeks, consistent with the workbook's 8–12-week range. Exact iteration boundaries are an illustrative scheduling choice.</li>
+<li>March 22–26 and June 14–18 are shown as I&A / review windows after the PI execution windows. They are not represented as additional PI delivery weeks.</li>
+<li>The supplied ALICE and GeekBooks materials are learning simulations. Their features, technical constraints, and business deadlines should not be treated as enterprise policy or as universal SAFe guidance.</li>
+</ul>
+<p class="small">This is a learning and operating guide, not a substitute for the current official SAFe Framework reference, local architecture standards, security policies, or enterprise governance decisions.</p>
+</div>
+</section>
+<footer class="footer">Enterprise SAFe 6.0 Playbook · From Strategy to Execution<br>Standalone interactive HTML · English · Mobile responsive · Illustrative simulation data clearly labeled</footer>
+</main>
+<script>
+const events={
+q1:[
+["4–8 Jan 2027","Q1 preparation","Business, Product, architecture, and backlog readiness","Business Owners confirm the strategic intent: reduce onboarding time and improve restore confidence. Product Management refines the highest-value Features; System Architect reviews API and indexing dependencies; teams review availability, initial Stories, NFRs, and known constraints.","Participants: Business Owners, Product Management, POs, System Architect, RTE, Scrum Masters / Team Coaches, teams, System Team. Inputs: strategy, customer feedback, ART backlog, architecture runway, capacity, dependencies. Outputs: planning-ready context, prioritized Features, initial risks, and PI Planning logistics."],
+["11 Jan 2027","PI 1 Planning · Day 1","Business context, vision, architecture, team breakouts, draft plan","The RTE opens the event. Business Owners explain customer and market context; Product Management presents the Atlas vision and priority Features; the System Architect explains integration and reliability constraints. Teams plan Stories, capacity, dependencies, and draft objectives. Draft plans are reviewed; management resolves scope conflicts.","Outputs: draft team plans, capacity/load view, draft PI Objectives, visible dependencies and risks, management decisions. Trade-off example: defer an admin dashboard enhancement to protect guided onboarding."],
+["12 Jan 2027","PI 1 Planning · Day 2","Adjustments, final plans, Business Value, ROAM, confidence vote","Teams incorporate management decisions, finish plans, and present objectives. Business Owners assign Business Value. The ART discusses remaining risks using ROAM and runs a confidence vote. If confidence is weak, the plan is reworked rather than forcing a commitment.","Outputs: final Team and ART PI Objectives, ART Planning Board, Business Value, ROAMed risks, confidence result, planning retrospective actions."],
+["13–29 Jan 2027","PI 1 · Iterations 1–2","Start delivery and close high-risk dependencies","Teams run iteration planning, daily Team Sync, refinement, reviews, and retrospectives. Coach Sync surfaces a shared indexing test-data issue. PO Sync aligns acceptance criteria across Restore and Protection. System Demo shows the first integrated guided onboarding slice.","Monitoring: iteration goals, aging work, dependency owners, test health, and early customer feedback. Example decision: Platform team prioritizes a stable test-data contract before more restore UI work."],
+["1–26 Feb 2027","PI 1 · Iterations 3–4","Integrate, validate, and demonstrate","Teams continue two-week iteration cycles (illustrative). ART Sync reviews progress and scope; System Demo demonstrates integrated backup policy setup, restore search, and audit event trail. Protection's failure-reason improvement needs additional validation.","Outputs: integrated increments, feedback, updated backlog, quality findings. Risk: restore search remains partially constrained by inconsistent index data."],
+["1–19 Mar 2027","PI 1 · Final delivery window","Complete committed objectives and prepare I&A evidence","Teams finish planned work, validate against DoD, stabilize integration, and prepare the PI System Demo. Product Owners and Business Owners review objective outcomes and actual Business Value. Uncommitted edge-case automation remains outside the commitment.","Outputs: PI solution increment, objective status, actual Business Value, quality and flow evidence, known gaps, and I&A input."],
+["22–26 Mar 2027","PI 1 Inspect & Adapt","System demo, measurement, problem-solving workshop","The ART demonstrates the integrated Atlas solution, reviews planned versus actual Business Value and delivery/quality signals, then runs a problem-solving workshop. Root cause: integration test data and contract ownership were unclear; failures surfaced too late.","Agreed actions: Platform owns a shared integration dashboard and data contract; Protection and Restore agree API acceptance tests; RTE tracks dependency closure; teams reserve capacity for quality improvements. These actions become explicit PI 2 planning inputs."],
+["29 Mar–2 Apr 2027","Q2 preparation","Backlog refinement and next PI readiness","Business Owners share updated customer evidence: enterprise prospects prioritize exportable audit evidence. Product Management adjusts Feature ordering. Teams refine reusable onboarding templates, restore validation, audit export, and integration observability. Q1 unresolved dependencies are carried forward with owners and due dates.","Inputs: PI 1 I&A actions, objective results, customer feedback, open risks, architecture constraints. Outputs: refreshed priorities, PI 2 planning context, dependencies, and capacity assumptions."],
+["5 Apr 2027","PI 2 Planning · Day 1","Updated context and draft plans","Business context includes Q1 outcomes and a shift toward audit evidence exports. Product Management presents reprioritized Features. System Architect confirms the event stream and indexing contracts. Teams draft plans and expose dependencies; the management review resolves conflicts.","Decision example: narrow initial audit export scope to selected workflows; defer broad analytics customization. Outputs: draft PI 2 plans and risk list."],
+["6 Apr 2027","PI 2 Planning · Day 2","Final plans and commitment","Teams finalize plans, Business Owners assign Business Value, the ART ROAMs remaining risks, and the confidence vote tests whether the plan is credible. Bulk restore edge cases remain uncommitted pending early technical validation.","Outputs: final PI 2 objectives, Business Value, ART Planning Board, ROAM board, confidence vote, and planning retrospective."],
+],
+q2:[
+["29 Mar–2 Apr 2027","Q2 preparation","Q1 learning shapes the next PI","The organization does not reset the backlog blindly. Q1 outcomes, actual Business Value, I&A actions, customer feedback, and unresolved dependencies influence the next set of priorities. Product Management reprioritizes audit evidence export and onboarding templates.","Participants: Business Owners, Product Management, System Architect, RTE, POs, teams. Outputs: refreshed feature order, carried-forward risks, and PI 2 readiness."],
+["5 Apr 2027","PI 2 Planning · Day 1","Business context, updated vision, architecture, draft plans","Business Owners explain the stronger demand for audit evidence. Product Management presents the revised Feature order. Architecture guidance clarifies event-stream and indexing dependencies. Teams plan work and raise capacity and sequencing trade-offs.","Outputs: draft team plans, PI Objectives, dependencies, and risks. Example: keep bulk restore edge cases uncommitted until the API spike provides evidence."],
+["6 Apr 2027","PI 2 Planning · Day 2","Finalize, assign value, ROAM, confidence vote","Teams refine final plans and dependencies. Business Owners assign Business Value. The ART ROAMs risks and takes the confidence vote. The RTE confirms follow-up owners and the planning retrospective.","Outputs: committed and uncommitted objectives, ART Planning Board, Business Value, ROAMed risks, and confidence signal."],
+["7–23 Apr 2027","PI 2 · Iterations 1–2","Implement I&A improvements and validate contracts","Platform delivers the shared integration dashboard and stabilizes test data. Protection and Restore agree API acceptance tests before expanding bulk restore. Coach Sync tracks cross-team blockers; PO Sync resolves story-level ambiguity; System Demo validates the integrated increments.","Evidence: earlier defect discovery, fewer blocked Stories, and clearer ownership. The I&A action is checked for actual adoption, not just completion of a task."],
+["26 Apr–21 May 2027","PI 2 · Iterations 3–4","Deliver updated business priorities","Onboarding builds reusable templates and exception handling. Compliance & Audit delivers selected evidence exports. Restore Experience expands guided bulk restore after contract validation. ART Sync reviews the effect of the priority change and any scope trade-offs.","Outputs: integrated features, stakeholder feedback, quality results, and updated business outcome signals."],
+["24 May–11 Jun 2027","PI 2 · Final delivery window","Stabilize, demonstrate, assess outcomes","Teams complete committed work, validate quality, and prepare the PI System Demo. Business Owners assess actual Business Value. Remaining gaps are documented and fed into I&A and Q3 planning.","Outputs: PI solution increment, actual Business Value, flow and quality measures, customer evidence, and open risks."],
+["14–18 Jun 2027","PI 2 Inspect & Adapt","Review results and improve the system","The ART demonstrates the PI solution, reviews objective value and flow/quality trends, and runs a problem-solving workshop. The team checks whether the shared integration dashboard improved detection time and whether audit exports address customer needs.","Possible actions: improve evidence-export adoption telemetry; automate more recovery validation; refine feature slicing; maintain explicit capacity for platform reliability."],
+["21–30 Jun 2027","Q2 business review","Evaluate both quarters and prepare next-quarter strategy","Leadership compares Q1 and Q2 business outcomes, customer adoption, restore confidence, audit readiness, support effort, quality, and ART predictability. Product Management and Business Owners decide what to scale, change, or stop for Q3.","Outputs: outcome assessment, updated strategic priorities, investment decisions, and initial Q3 planning context. Leadership evaluates business impact—not only Story completion."]
+]};
+const summaries={
+q1:[["Q1 focus","Foundation & reliability","Prove faster onboarding and establish restore confidence."],["PI 1 window","13 Jan – 19 Mar","Approximately 9–10 weeks of execution."],["I&A","22–26 Mar","Use outcome and quality evidence to shape PI 2."]],
+q2:[["Q2 focus","Auditability & scale","Build on Q1 learning; prioritize customer evidence and operational flow."],["PI 2 window","7 Apr – 11 Jun","Approximately 9–10 weeks of execution."],["I&A + review","14–30 Jun","Assess PI 2 and both-quarter outcomes."]],
+all:[["Q1","Jan – Mar","Foundation, reliability, PI 1, and I&A."],["Q2","Apr – Jun","Adapted priorities, PI 2, and business review."],["Cross-quarter","Q1 → Q2","Carry learning, dependencies, and improvement actions forward."]]
+};
+function renderQuarter(q){
+ document.querySelectorAll("[data-quarter]").forEach(b=>b.classList.toggle("active",b.dataset.quarter===q));
+ const s=summaries[q];document.getElementById("quarter-summary").innerHTML=s.map(x=>`<div class="card span4"><div class="metric">${x[0]}</div><div class="metriclabel">${x[1]}</div><p>${x[2]}</p></div>`).join("");
+ const list=q==="all"?[...events.q1,...events.q2]:events[q];
+ document.getElementById("timeline-title").textContent=q==="q1"?"Q1 timeline · preparation to Inspect & Adapt":q==="q2"?"Q2 timeline · preparation to business review":"Full timeline · January to June 2027";
+ document.getElementById("timeline").innerHTML=list.map((e,i)=>`<article class="event ${i===0?"open":""}"><button aria-expanded="${i===0?"true":"false"}"><div class="eventtop"><div><h3>${e[1]}</h3><div class="tease">${e[2]}</div></div><span class="date">${e[0]}</span></div><div class="toggle">${i===0?"Details −":"Details +"}</div></button><div class="details"><p>${e[3]}</p><p><b>Participants, inputs & outputs:</b> ${e[4]}</p></div></article>`).join("");
+ document.querySelectorAll(".event button").forEach(b=>b.addEventListener("click",()=>{const el=b.closest(".event");el.classList.toggle("open");b.setAttribute("aria-expanded",el.classList.contains("open"));b.querySelector(".toggle").textContent=el.classList.contains("open")?"Details −":"Details +"}));
 }
-    body {
-            font-family: Arial, Helvetica, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-            min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-}
-    h1 {
-            font-size: 2.5rem;
-      margin-bottom: 12px;
-}
-    p {
-            font-size: 1.1rem;
-      color: #cbd5e1;
-            max-width: 500px;
-}
-    .btn {
-            margin-top: 24px;
-      padding: 12px 28px;
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 1rem;
-      text-decoration: none;
-}
-    footer {
-            position: absolute;
-      bottom: 16px;
-      font-size: 0.85rem;
-      color: #64748b;
-}
-  </style>
-    </head>
-    <body>
-      <h1>Halo, Dunia!</h1>
-      <p>Ini adalah halaman awal untuk website kamu. Edit file index.html ini untuk mulai membangun situsmu sendiri.</p>
-      <a class="btn" href="#">Mulai</a>
-      <footer>&copy; 2026 safe6</footer>
-    </body>
-    </html>
+document.querySelectorAll("[data-quarter]").forEach(b=>b.addEventListener("click",()=>renderQuarter(b.dataset.quarter)));
+renderQuarter("q1");
+const checks=[...document.querySelectorAll("#checklist input")];
+function updateChecks(){const n=checks.filter(c=>c.checked).length;document.getElementById("checkprogress").style.width=(n/checks.length*100)+"%";document.getElementById("checkcount").textContent=`${n} of ${checks.length} ready`;}
+checks.forEach(c=>c.addEventListener("change",updateChecks));
+document.querySelectorAll(".event:not(#timeline .event)").forEach(e=>{const b=e.querySelector("button");if(b)b.addEventListener("click",()=>e.classList.toggle("open"))});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>
